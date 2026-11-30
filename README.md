@@ -22,15 +22,12 @@ Plugin **TUI** do [OpenCode](https://opencode.ai) para Android/Termux: lista as 
 ## Instalar no outro celular (método oficial)
 
 ```sh
-opencode plugin add github:vpnkkpo-lgtm/opencode-image-open#main
+npm_config_allow_git=all opencode plugin add github:vpnkkpo-lgtm/opencode-image-open#main
 ```
 
-Se o npm reclamar de Git bloqueado (npm 12, `EALLOWGIT`), libere para esse comando:
-
-```sh
-npm config set allow-git all
-opencode plugin add github:vpnkkpo-lgtm/opencode-image-open#main
-```
+Esse comando instala o pacote e já registra o plugin no `cli.json` do OpenCode.
+O `npm_config_allow_git=all` evita o bloqueio de Git do npm 12 (`EALLOWGIT`).
+Se preferir liberar de vez: `npm config set allow-git all`.
 
 Depois reinicie o OpenCode e confira:
 
@@ -85,9 +82,10 @@ rm -rf ~/.config/opencode/plugins/image-open
 ## Estrutura
 
 ```
-src/index.ts   parte "server" (stub, exige o pacote @opencode/plugin)
-src/tui.ts     parte TUI: comandos, slot no rodapé, seletor e termux-open
+src/tui.ts   parte TUI: comandos, slot no rodapé, seletor e termux-open
 ```
+
+O pacote é TUI-only e vai para o `cli.json` (`"plugins": [...]`), então continua ativo mesmo conectado a um servidor remoto.
 
 ## Licença
 
