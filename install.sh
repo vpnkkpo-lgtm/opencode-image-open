@@ -10,12 +10,20 @@ BRANCH="${BRANCH:-main}"
 CONFIG_DIR="${OPENCODE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode}"
 DEST="${DEST:-$CONFIG_DIR/plugins/image-open}"
 
-if [ "${1:-}" = "--uninstall" ]; then
-  rm -rf "$DEST"
-  echo "Removido: $DEST"
-  echo "Reinicie o opencode para descarregar o plugin."
-  exit 0
-fi
+case "${1:-}" in
+  --uninstall)
+    rm -rf "$DEST"
+    echo "Removido: $DEST"
+    echo "Reinicie o opencode para descarregar o plugin."
+    exit 0
+    ;;
+  --help|-h)
+    echo "Uso: install.sh [--uninstall]"
+    echo "  (sem flags)  instala em \$XDG_CONFIG_HOME/opencode/plugins/image-open"
+    echo "  --uninstall  remove a pasta do plugin"
+    exit 0
+    ;;
+esac
 
 for bin in curl tar; do
   if ! command -v "$bin" >/dev/null 2>&1; then
@@ -41,7 +49,9 @@ mkdir -p "$DEST"
 rm -rf "$DEST/src"
 cp -R "$SRC/src" "$DEST/src"
 cp "$SRC/package.json" "$DEST/package.json"
-[ -f "$SRC/README.md" ] && cp "$SRC/README.md" "$DEST/README.md"
+if [ -f "$SRC/README.md" ]; then
+  cp "$SRC/README.md" "$DEST/README.md"
+fi
 
 if command -v termux-open >/dev/null 2>&1; then
   echo "termux-open: ok"
@@ -49,7 +59,8 @@ else
   echo
   echo "AVISO: 'termux-open' nao encontrado."
   echo "  Instale no Termux: pkg install termux-api"
-  echo "  E instale o app Termux:API (F-Droid) para o Android abrir as imagens."
+  echo "  E instale o app Termux:API (F-Droid):"
+  echo "  https://f-droid.org/packages/com.termux.api/"
 fi
 
 echo

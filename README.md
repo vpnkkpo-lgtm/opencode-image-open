@@ -16,8 +16,10 @@ Plugin **TUI** do [OpenCode](https://opencode.ai) para Android/Termux: lista as 
    ```sh
    pkg install termux-api
    ```
-   E o app **Termux:API** instalado no Android (F-Droid).
+   E o app **Termux:API** instalado no Android (F-Droid):
+   <https://f-droid.org/packages/com.termux.api/>
 3. `termux-open` disponível no `PATH` (vem com o pacote `termux-api`).
+4. Para o método oficial: `git` e `curl` (`pkg install git curl`). O script só precisa de `curl` e `tar`.
 
 ## Instalar no outro celular (método oficial)
 
@@ -41,7 +43,7 @@ opencode plugin list
 curl -fsSL https://raw.githubusercontent.com/vpnkkpo-lgtm/opencode-image-open/main/install.sh | bash
 ```
 
-O script copia o plugin para `~/.config/opencode/plugins/image-open`, que o OpenCode descobre sozinho. Ele também avisa se falta o `termux-open`.
+O script copia o plugin para `~/.config/opencode/plugins/image-open`, que o OpenCode descobre sozinho — não precisa editar `cli.json`. Ele também avisa se falta o `termux-open`.
 
 Para remover:
 
